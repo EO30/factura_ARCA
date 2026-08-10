@@ -24,7 +24,7 @@ para emitir facturas, que genera el PDF con CAE y el código QR obligatorio.
 ## Estructura
 
 ```
-app.py                  Interfaz (Tkinter) — el asistente + las pantallas
+main.py                  Interfaz (Flet) — el asistente + las pantallas
 core/
   config.py              Dónde vive la carpeta de datos y el config.json
   crypto_utils.py         Clave privada, CSR, firma CMS del TRA (reemplaza a OpenSSL)
@@ -32,6 +32,11 @@ core/
   wsfe_client.py            Cliente del WSFE (FEDummy, último comprobante, CAE)
   qr_afip.py                 QR obligatorio (RG 4291)
   invoice_pdf.py              PDF de la factura ya autorizada
+config.py                 
+grouping.py
+input_parser.py
+mailer.py
+models.py
 requirements.txt
 FacturaMELI.spec        Config de PyInstaller para el ejecutable único
 .github/workflows/      Build automático del .exe en Windows real
@@ -73,11 +78,6 @@ pyinstaller FacturaMELI.spec
 El ejecutable queda en `dist\FacturaMELI.exe`. Es un único archivo: el
 usuario final lo descarga, hace doble clic, y no necesita instalar Python,
 OpenSSL ni ninguna librería.
-
-*(Este mismo `.spec` ya se probó de punta a punta armando el equivalente
-Linux dentro de este entorno de desarrollo, para validar que el
-empaquetado con `cryptography`, `fpdf2`, `qrcode`, `Pillow` y Tkinter
-embebidos funciona sin depender de nada del sistema.)*
 
 ## Cosas para tener en cuenta
 
