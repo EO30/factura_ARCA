@@ -1,0 +1,35 @@
+# Dependencias DIRECTAS del proyecto, según el `pip list` real del entorno
+# de desarrollo (Windows, venv). Versiones pineadas para que el .exe
+# compilado se comporte igual que en desarrollo.
+#
+# NO se incluyen acá los paquetes que son dependencias TRANSITIVAS de
+# estos (anyio, certifi, cffi, charset-normalizer, colorama, et_xmlfile,
+# fonttools, h11, httpcore, httpx, idna, markdown-it-py, mdurl, msgpack,
+# numpy, oauthlib, packaging, pycparser, Pygments, python-dateutil,
+# repath, rich, six, tzdata, urllib3) — pip/flet las instalan solas al
+# resolver las de acá abajo.
+
+flet==0.86.5
+# flet-desktop NO va acá: es solo para `flet run` en desarrollo (preview
+# en vivo). El .exe que genera `flet build windows` es standalone y no
+# lo necesita.
+
+# core/crypto_utils.py (clave privada, CSR, certificado)
+cryptography==50.0.0
+
+# core/wsaa_client.py y core/wsfe_client.py (llamadas SOAP a AFIP/ARCA)
+requests==2.34.2
+
+# core/invoice_pdf.py (armado del PDF + QR obligatorio de AFIP)
+fpdf2==2.8.7
+qrcode==8.2
+pillow==12.3.0
+
+# input_parser.py (lectura de Excel/CSV/imagen de los viajes)
+openpyxl==3.1.5
+pandas==3.0.5
+opencv-python==5.0.0.93
+pytesseract==0.3.13
+
+# config.py / core/config.py (variables de entorno)
+python-dotenv==1.2.2

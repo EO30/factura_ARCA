@@ -1,0 +1,33 @@
+[project]
+name = "factura-meli"
+version = "1.0.0"
+description = "Facturación electrónica con ARCA - Factura MELI"
+requires-python = ">=3.10"
+# flet build usa requirements.txt como fuente de dependencias si existe
+# (tiene prioridad sobre esta lista). Igual la dejamos completa acá por
+# si en algún momento se saca requirements.txt del proyecto.
+dependencies = [
+    "flet==0.86.5",
+    "cryptography==50.0.0",
+    "requests==2.34.2",
+    "fpdf2==2.8.7",
+    "qrcode==8.2",
+    "pillow==12.3.0",
+    "openpyxl==3.1.5",
+    "pandas==3.0.5",
+    "opencv-python==5.0.0.93",
+    "pytesseract==0.3.13",
+    "python-dotenv==1.2.2",
+]
+
+[tool.flet]
+org = "com.facturameli"          # cambiá esto por tu identificador (reverse-DNS)
+product = "Factura MELI"
+company = "Factura MELI"          # cambiá esto por tu nombre/empresa real
+copyright = "Copyright (C) 2026 Factura MELI"
+build_number = 1
+
+[tool.flet.windows]
+# Ícono genérico (assets/icon.png) — reemplazalo cuando tengas uno propio,
+# manteniendo el mismo nombre de archivo, y no hace falta tocar nada más.
+
